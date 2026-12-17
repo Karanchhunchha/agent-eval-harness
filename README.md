@@ -3,6 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](pyproject.toml)
+[![CI](https://github.com/Karanchhunchha/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/Karanchhunchha/agent-eval-harness/actions/workflows/ci.yml)
 
 **Evaluation & regression gating for AI agents and LLM apps — deterministic,
 stdlib-only Python, no API key required.**
