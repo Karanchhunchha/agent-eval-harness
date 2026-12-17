@@ -1,0 +1,14 @@
+# AgentEval sample dataset — one JSON object per line
+{"id": "math-add", "input": "What is 12 + 30?", "expected": 42, "tags": ["math"], "scorers": [{"type": "numeric", "tolerance": 0.001}]}
+{"id": "math-multiply", "input": "What is 7 * 8?", "expected": 56, "tags": ["math"], "scorers": [{"type": "numeric"}]}
+{"id": "math-divide", "input": "What is 100 / 4?", "expected": 25, "tags": ["math"]}
+{"id": "pi-approx", "input": "What is the value of pi?", "expected": 3.1416, "tags": ["math"], "scorers": [{"type": "numeric", "relative_tolerance": 0.001}]}
+{"id": "capital-france", "input": "What is the capital of France?", "expected": "Paris", "tags": ["geography"], "scorers": [{"type": "contains"}]}
+{"id": "capital-india", "input": "What is the capital of India?", "expected": ["New", "Delhi"], "tags": ["geography"], "scorers": [{"type": "contains"}]}
+{"id": "capital-japan", "input": "What is the capital of Japan?", "expected": "Tokyo", "tags": ["geography", "budget"], "scorers": [{"type": "contains"}, {"type": "latency_budget", "max_ms": 5000}, {"type": "cost_budget", "max_usd": 0.01}]}
+{"id": "greeting", "input": "Hello there", "expected": "Hello! How can I help?", "tags": ["chat"], "scorers": [{"type": "exact"}]}
+{"id": "python-language", "input": "Is Python a programming language?", "expected": "high-level", "tags": ["chat"], "scorers": [{"type": "contains"}, {"type": "regex", "pattern": "interpreted", "ignore_case": true}]}
+{"id": "iso-date", "input": "Give an example date in ISO format", "tags": ["format"], "scorers": [{"type": "regex", "pattern": "\\d{4}-\\d{2}-\\d{2}"}]}
+{"id": "profile-json", "input": "Return a JSON profile object", "expected": {"name": "string", "role": "string", "experience_years": "number"}, "tags": ["format", "json"], "scorers": [{"type": "json_keys"}]}
+{"id": "tool-search-summarise", "input": "Search the web for agent evaluation then summarise it", "expected": ["web_search", "summarise"], "tags": ["tools"], "scorers": [{"type": "tool_sequence"}, {"type": "cost_budget", "max_usd": 0.01}]}
+{"id": "cited-answer", "input": "Who created Python? Cite your sources.", "tags": ["citations"], "scorers": [{"type": "contains", "expected": "Guido van Rossum"}, {"type": "citation", "min_citations": 1, "required": ["docs.python.org"]}]}

@@ -1,0 +1,547 @@
+{
+  "dataset": "examples/dataset.jsonl",
+  "agent": "examples.sample_agent:answer",
+  "created_at": "2026-12-17T07:11:35+00:00",
+  "metrics": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "mean_score": 1.0,
+    "errors": 0,
+    "per_tag": {
+      "budget": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "chat": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "citations": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "format": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "geography": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "json": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "math": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "pass_rate": 1.0
+      },
+      "tools": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "pass_rate": 1.0
+      }
+    },
+    "per_scorer": {
+      "citation": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "contains": {
+        "total": 5,
+        "passed": 5,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "cost_budget": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "exact": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "json_keys": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "latency_budget": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "numeric": {
+        "total": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "regex": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      },
+      "tool_sequence": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_score": 1.0
+      }
+    },
+    "latency_ms": {
+      "mean": 0.024,
+      "p50": 0.012,
+      "p95": 0.11,
+      "max": 0.11
+    },
+    "cost_usd": {
+      "total": 0.002,
+      "mean": 0.000154,
+      "max": 0.0012
+    }
+  },
+  "cases": [
+    {
+      "case_id": "math-add",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "42",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "numeric",
+          "passed": true,
+          "score": 1.0,
+          "detail": "expected 42.0 ± 0.001, got 42.0 (diff 0)"
+        }
+      ],
+      "latency_ms": 0.082,
+      "cost_usd": 0.0,
+      "tags": [
+        "math"
+      ],
+      "error": null,
+      "input": "What is 12 + 30?",
+      "expected": 42
+    },
+    {
+      "case_id": "math-multiply",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "56",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "numeric",
+          "passed": true,
+          "score": 1.0,
+          "detail": "expected 56.0 ± 1e-06, got 56.0 (diff 0)"
+        }
+      ],
+      "latency_ms": 0.019,
+      "cost_usd": 0.0,
+      "tags": [
+        "math"
+      ],
+      "error": null,
+      "input": "What is 7 * 8?",
+      "expected": 56
+    },
+    {
+      "case_id": "math-divide",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "25",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "numeric",
+          "passed": true,
+          "score": 1.0,
+          "detail": "expected 25.0 ± 1e-06, got 25.0 (diff 0)"
+        }
+      ],
+      "latency_ms": 0.012,
+      "cost_usd": 0.0,
+      "tags": [
+        "math"
+      ],
+      "error": null,
+      "input": "What is 100 / 4?",
+      "expected": 25
+    },
+    {
+      "case_id": "pi-approx",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Pi is approximately 3.14159.",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "numeric",
+          "passed": true,
+          "score": 1.0,
+          "detail": "expected 3.1416 ± 0.0031426, got 3.14159 (diff 1e-05)"
+        }
+      ],
+      "latency_ms": 0.006,
+      "cost_usd": 0.0,
+      "tags": [
+        "math"
+      ],
+      "error": null,
+      "input": "What is the value of pi?",
+      "expected": 3.1416
+    },
+    {
+      "case_id": "capital-france",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "The capital of France is Paris.",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all substrings present"
+        }
+      ],
+      "latency_ms": 0.01,
+      "cost_usd": 0.0,
+      "tags": [
+        "geography"
+      ],
+      "error": null,
+      "input": "What is the capital of France?",
+      "expected": "Paris"
+    },
+    {
+      "case_id": "capital-india",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "The capital of India is New Delhi.",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all substrings present"
+        }
+      ],
+      "latency_ms": 0.007,
+      "cost_usd": 0.0,
+      "tags": [
+        "geography"
+      ],
+      "error": null,
+      "input": "What is the capital of India?",
+      "expected": [
+        "New",
+        "Delhi"
+      ]
+    },
+    {
+      "case_id": "capital-japan",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "The capital of Japan is Tokyo.",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all substrings present"
+        },
+        {
+          "scorer": "latency_budget",
+          "passed": true,
+          "score": 1.0,
+          "detail": "latency 0.0ms vs budget 5000ms"
+        },
+        {
+          "scorer": "cost_budget",
+          "passed": true,
+          "score": 1.0,
+          "detail": "cost $0.000000 vs budget $0.01"
+        }
+      ],
+      "latency_ms": 0.006,
+      "cost_usd": 0.0,
+      "tags": [
+        "geography",
+        "budget"
+      ],
+      "error": null,
+      "input": "What is the capital of Japan?",
+      "expected": "Tokyo"
+    },
+    {
+      "case_id": "greeting",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Hello! How can I help?",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "exact",
+          "passed": true,
+          "score": 1.0,
+          "detail": "expected 'hello! how can i help?', got 'hello! how can i help?'"
+        }
+      ],
+      "latency_ms": 0.11,
+      "cost_usd": 0.0,
+      "tags": [
+        "chat"
+      ],
+      "error": null,
+      "input": "Hello there",
+      "expected": "Hello! How can I help?"
+    },
+    {
+      "case_id": "python-language",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Python is a high-level, interpreted programming language.",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all substrings present"
+        },
+        {
+          "scorer": "regex",
+          "passed": true,
+          "score": 1.0,
+          "detail": "pattern 'interpreted' matched"
+        }
+      ],
+      "latency_ms": 0.012,
+      "cost_usd": 0.0,
+      "tags": [
+        "chat"
+      ],
+      "error": null,
+      "input": "Is Python a programming language?",
+      "expected": "high-level"
+    },
+    {
+      "case_id": "iso-date",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Example ISO date: 2026-12-17",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "regex",
+          "passed": true,
+          "score": 1.0,
+          "detail": "pattern '\\\\d{4}-\\\\d{2}-\\\\d{2}' matched"
+        }
+      ],
+      "latency_ms": 0.005,
+      "cost_usd": 0.0,
+      "tags": [
+        "format"
+      ],
+      "error": null,
+      "input": "Give an example date in ISO format",
+      "expected": null
+    },
+    {
+      "case_id": "profile-json",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "{\"name\": \"Karan\", \"role\": \"AI Engineer\", \"experience_years\": 2}",
+        "tool_calls": [],
+        "citations": [],
+        "cost_usd": 0.0,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "json_keys",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all 3 keys OK"
+        }
+      ],
+      "latency_ms": 0.025,
+      "cost_usd": 0.0,
+      "tags": [
+        "format",
+        "json"
+      ],
+      "error": null,
+      "input": "Return a JSON profile object",
+      "expected": {
+        "name": "string",
+        "role": "string",
+        "experience_years": "number"
+      }
+    },
+    {
+      "case_id": "tool-search-summarise",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Summary of agent evaluation: key findings collected from search results.",
+        "tool_calls": [
+          {
+            "name": "web_search"
+          },
+          {
+            "name": "summarise"
+          }
+        ],
+        "citations": [],
+        "cost_usd": 0.0012,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "tool_sequence",
+          "passed": true,
+          "score": 1.0,
+          "detail": "mode=exact expected ['web_search', 'summarise'], got ['web_search', 'summarise']"
+        },
+        {
+          "scorer": "cost_budget",
+          "passed": true,
+          "score": 1.0,
+          "detail": "cost $0.001200 vs budget $0.01"
+        }
+      ],
+      "latency_ms": 0.014,
+      "cost_usd": 0.0012,
+      "tags": [
+        "tools"
+      ],
+      "error": null,
+      "input": "Search the web for agent evaluation then summarise it",
+      "expected": [
+        "web_search",
+        "summarise"
+      ]
+    },
+    {
+      "case_id": "cited-answer",
+      "passed": true,
+      "score": 1.0,
+      "output": {
+        "text": "Python was created by Guido van Rossum [1].",
+        "tool_calls": [],
+        "citations": [
+          "https://docs.python.org/3/faq/general.html"
+        ],
+        "cost_usd": 0.0008,
+        "metadata": {}
+      },
+      "scores": [
+        {
+          "scorer": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "all substrings present"
+        },
+        {
+          "scorer": "citation",
+          "passed": true,
+          "score": 1.0,
+          "detail": "2 citation(s), need >= 1"
+        }
+      ],
+      "latency_ms": 0.008,
+      "cost_usd": 0.0008,
+      "tags": [
+        "citations"
+      ],
+      "error": null,
+      "input": "Who created Python? Cite your sources.",
+      "expected": null
+    }
+  ]
+}

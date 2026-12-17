@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentEval Report</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:960px;
+padding:0 1rem;color:#1a1a2e;background:#fafafa}
+h1{font-size:1.6rem}table{border-collapse:collapse;width:100%;margin:1rem 0;background:#fff}
+th,td{border:1px solid #ddd;padding:.45rem .6rem;text-align:left;font-size:.92rem}
+th{background:#16213e;color:#fff}.cards{display:flex;gap:1rem;flex-wrap:wrap}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:1rem 1.2rem;min-width:140px}
+.card b{display:block;font-size:1.35rem}.card span{color:#555;font-size:.85rem}
+.pass{color:#137333;font-weight:600}.fail{color:#b3261e;font-weight:600}
+code{background:#eee;padding:.1rem .35rem;border-radius:4px}
+.gate{padding:1rem;border-radius:10px;font-weight:600}
+.gate.ok{background:#e6f4ea}.gate.bad{background:#fce8e6}</style></head>
+<body><h1>AgentEval Report</h1>
+<p>Dataset: <code>examples/dataset.jsonl</code> · Agent: <code>examples.sample_agent:answer</code>
+· 2026-12-17T07:12:27+00:00</p>
+<div class="cards"><div class="card"><b>13/13 passed</b><span>Cases</span></div><div class="card"><b>100.0%</b><span>Pass rate</span></div><div class="card"><b>1.000</b><span>Mean score</span></div><div class="card"><b>0</b><span>Errors</span></div><div class="card"><b>0.0ms / 0.1ms</b><span>Latency p50 / p95</span></div><div class="card"><b>$0.002000</b><span>Total cost</span></div></div>
+<div class="gate ok">GATE PASSED — pass rate 100.0% → 100.0% (+0.0 pts)<br>Newly failing: none<br>Newly passing: none</div>
+<h2>Per-tag pass rate</h2>
+<table><tr><th>Tag</th><th>Passed</th><th>Pass rate</th></tr><tr><td>budget</td><td>1/1</td><td>100.0%</td></tr><tr><td>chat</td><td>2/2</td><td>100.0%</td></tr><tr><td>citations</td><td>1/1</td><td>100.0%</td></tr><tr><td>format</td><td>2/2</td><td>100.0%</td></tr><tr><td>geography</td><td>3/3</td><td>100.0%</td></tr><tr><td>json</td><td>1/1</td><td>100.0%</td></tr><tr><td>math</td><td>4/4</td><td>100.0%</td></tr><tr><td>tools</td><td>1/1</td><td>100.0%</td></tr></table>
+<h2>Cases</h2>
+<table><tr><th>Case</th><th>Result</th><th>Score</th><th>Latency</th><th>Cost</th><th>Detail</th></tr>
+<tr><td><code>math-add</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.1ms</td><td>$0.000000</td><td>numeric: expected 42.0 ± 0.001, got 42.0 (diff 0)</td></tr><tr><td><code>math-multiply</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>numeric: expected 56.0 ± 1e-06, got 56.0 (diff 0)</td></tr><tr><td><code>math-divide</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>numeric: expected 25.0 ± 1e-06, got 25.0 (diff 0)</td></tr><tr><td><code>pi-approx</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>numeric: expected 3.1416 ± 0.0031426, got 3.14159 (diff 1e-05)</td></tr><tr><td><code>capital-france</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>contains: all substrings present</td></tr><tr><td><code>capital-india</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>contains: all substrings present</td></tr><tr><td><code>capital-japan</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>contains: all substrings present; latency_budget: latency 0.0ms vs budget 5000ms; cost_budget: cost $0.000000 vs budget $0.01</td></tr><tr><td><code>greeting</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.1ms</td><td>$0.000000</td><td>exact: expected &#x27;hello! how can i help?&#x27;, got &#x27;hello! how can i help?&#x27;</td></tr><tr><td><code>python-language</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>contains: all substrings present; regex: pattern &#x27;interpreted&#x27; matched</td></tr><tr><td><code>iso-date</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>regex: pattern &#x27;\\d{4}-\\d{2}-\\d{2}&#x27; matched</td></tr><tr><td><code>profile-json</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000000</td><td>json_keys: all 3 keys OK</td></tr><tr><td><code>tool-search-summarise</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.001200</td><td>tool_sequence: mode=exact expected [&#x27;web_search&#x27;, &#x27;summarise&#x27;], got [&#x27;web_search&#x27;, &#x27;summarise&#x27;]; cost_budget: cost $0.001200 vs budget $0.01</td></tr><tr><td><code>cited-answer</code></td><td><span class="pass">pass</span></td><td>1.00</td><td>0.0ms</td><td>$0.000800</td><td>contains: all substrings present; citation: 2 citation(s), need &gt;= 1</td></tr></table>
+</body></html>
