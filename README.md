@@ -230,7 +230,7 @@ python examples/demo.py                   # end-to-end demo + gate
 
 ## Author
 
-**Karan Chhunchha** — aspiring AI engineer (agents, LLMs, RAG, MCP) ·
+**Karan Chhunchha** — AI systems builder (agents, LLMs, RAG, MCP). If it isn't gated, it isn't shipped ·
 [GitHub](https://github.com/Karanchhunchha)
 
 ## License
